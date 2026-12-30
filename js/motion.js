@@ -17,15 +17,15 @@ gsap.timeline({onComplete(){done()}}).from(ring,{scale:.2,autoAlpha:0,duration:.
 // the collage opens tile by tile
 gsap.from('.tl .pic',{clipPath:'inset(100% 0 0 0)',duration:1.2,stagger:.07,ease:'expo.out',clearProps:'clipPath',scrollTrigger:{trigger:'#work',start:'top 60%'}});gsap.from('.tl .lb',{autoAlpha:0,y:12,duration:.8,stagger:.06,delay:.5,ease:'expo.out',clearProps:'transform',scrollTrigger:{trigger:'#work',start:'top 60%'}});
 // headings rise
-q('.sec h2,.end h2').forEach(h=>{const c=split(h);if(h.classList.contains('fit'))fit();gsap.from(c,{yPercent:125,rotate:(i)=>i%2?14:-14,stagger:.045,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
-// services: lines draw, text follows
-const cells=q('.cols>div');gsap.set('.cols',{borderColor:'transparent'});cells.forEach((c,i)=>{const d=phone?Math.min(i,2)*.12:(i%4)*.1+(i>3?.18:0),st={trigger:'#do',start:'top 55%'};const l=document.createElement('i');l.className='ln';c.append(l);gsap.from(l,{scaleX:0,duration:1.1,delay:d,ease:'expo.inOut',scrollTrigger:st});gsap.from(c.querySelectorAll('.no,h3,.pr,.bt'),{y:46,autoAlpha:0,duration:.95,stagger:.07,delay:d+.15,ease:'expo.out',scrollTrigger:st})});
-// the statement: letters tumble into place while you scroll
-const sc=split(document.querySelector('.ab .big'));const r=gsap.utils.random;gsap.from(sc,{y:()=>r(-320,-60),x:()=>r(-60,60),rotate:()=>r(-95,95),autoAlpha:0,stagger:{each:.025,from:'random'},ease:'power2.out',scrollTrigger:{trigger:'.ab',start:'top 85%',end:'top 4%',scrub:.8}});
-gsap.from('.hx',{yPercent:38,ease:'none',scrollTrigger:{trigger:'.ab',start:'top bottom',end:'bottom bottom',scrub:.6}});gsap.from('.ab p',{y:40,autoAlpha:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.ab p',start:'top 92%'}});
+q('.end h2').forEach(h=>{const c=split(h);if(h.classList.contains('fit'))fit();gsap.from(c,{yPercent:125,rotate:(i)=>i%2?14:-14,stagger:.045,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
+// services: the names rise one after the other
+gsap.from('.sv button',{yPercent:70,autoAlpha:0,duration:1.1,stagger:.06,ease:'expo.out',clearProps:'transform,opacity,visibility',scrollTrigger:{trigger:'#do',start:'top 55%'}});gsap.from('.dp',{clipPath:'inset(100% 0 0 0)',duration:1.3,ease:'expo.out',clearProps:'clipPath',scrollTrigger:{trigger:'#do',start:'top 55%'}});
+// the statement rises line by line, the hero comes up behind it
+q('.st1 .fit').forEach((l,i)=>{const c=split(l);gsap.from(c,{yPercent:110,rotate:8,autoAlpha:0,stagger:.022,duration:1.15,delay:i*.12,ease:'expo.out',scrollTrigger:{trigger:'.ab',start:'top 55%'}})});fit();
+gsap.from('.hx',{yPercent:30,ease:'none',scrollTrigger:{trigger:'.ab',start:'top bottom',end:'top top',scrub:.6}});gsap.from('.ab p,.ab .li',{y:36,autoAlpha:0,duration:1,delay:.4,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'.ab',start:'top 45%'}});
 // jobs
-q('.j').forEach(j=>{const l=document.createElement('i');l.className='ln';j.append(l);j.style.borderColor='transparent';gsap.from(l,{scaleX:0,duration:1.2,ease:'expo.inOut',scrollTrigger:{trigger:j,start:'top 92%'}});gsap.from([...j.children].filter(e=>e!=l),{y:40,autoAlpha:0,stagger:.09,duration:1,delay:.15,ease:'expo.out',scrollTrigger:{trigger:j,start:'top 92%'}})});
-gsap.from('.lk a',{y:40,autoAlpha:0,stagger:.12,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.lk',start:'top 97%'}});
+q('.j').forEach((j,i)=>gsap.from([...j.children],{y:60,autoAlpha:0,stagger:.08,duration:1.1,delay:i*.09,ease:'expo.out',scrollTrigger:{trigger:'#jobs',start:'top 55%'}}));
+gsap.from('.ask,.lk>div',{y:40,autoAlpha:0,stagger:.12,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.lk',start:'top 97%'}});
 // menu words roll when touched by the mouse
 q('nav div a').forEach(a=>a.addEventListener('mouseenter',()=>gsap.fromTo(a,{letterSpacing:'.16em'},{letterSpacing:'0em',duration:.7,ease:'expo.out'})));
 // every part is one stop: when the wheel rests, glide on to the next one (or back)
