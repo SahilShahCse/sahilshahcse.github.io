@@ -9,7 +9,7 @@ const split=el=>{if(!el.getAttribute('aria-label')&&/^H\d$/.test(el.tagName))el.
 const h1=document.querySelector('.hero h1'),hc=split(h1);fit();
 // first page
 const intro=gsap.timeline({paused:true,defaults:{ease:'expo.out',duration:1.25}});
-intro.from(hc,{yPercent:130,rotate:9,stagger:.035,transformOrigin:'0 100%'},0).fromTo('.me',{clipPath:'inset(100% 0 0 0)',scale:1.25},{clipPath:'inset(0% 0 0 0)',scale:1,duration:1.4},.35).from('.mid .li,.mid p',{y:36,autoAlpha:0,stagger:.12},.75).from('.foot>div',{y:30,autoAlpha:0,stagger:.1},.95).from('nav>*',{y:-30,autoAlpha:0},.7).from('.guy',{y:-420,rotate:-14,ease:'bounce.out',duration:1.15},1.15);
+intro.from(hc,{yPercent:130,rotate:9,stagger:.035,transformOrigin:'0 100%'},0).fromTo('.me',{clipPath:'inset(100% 0 0 0)',scale:1.25},{clipPath:'inset(0% 0 0 0)',scale:1,duration:1.4},.35).from('.mid .li,.mid p',{y:36,autoAlpha:0,stagger:.12},.75).from('.foot>div',{y:30,autoAlpha:0,stagger:.1},.95).from('nav>*',{y:-30,autoAlpha:0},.7).fromTo('.guy',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.4,clearProps:'clipPath'},.6);
 gsap.to('.me',{yPercent:phone?6:16,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 // loading ring
 const L=document.getElementById('load');if(L&&!sessionStorage.seen){sessionStorage.seen=1;const ring=L.querySelector('.ring'),t='AI THAT DOES THE REAL WORK \u00b7 ',R=phone?92:128;[...t].forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;s.style.transform=`translate(-50%,-50%) rotateY(${i*360/t.length}deg) translateZ(${R}px)`;ring.append(s)});const n={v:0},o=L.querySelector('b');
