@@ -14,18 +14,8 @@ gsap.to('.me',{yPercent:phone?6:16,ease:'none',scrollTrigger:{trigger:'.hero',st
 // loading ring
 const L=document.getElementById('load');if(L&&!sessionStorage.seen){sessionStorage.seen=1;const ring=L.querySelector('.ring'),t='AI THAT DOES THE REAL WORK \u00b7 ',R=phone?92:128;[...t].forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;s.style.transform=`translate(-50%,-50%) rotateY(${i*360/t.length}deg) translateZ(${R}px)`;ring.append(s)});const n={v:0},o=L.querySelector('b');
 gsap.timeline({onComplete(){done()}}).from(ring,{scale:.2,autoAlpha:0,duration:.7,ease:'back.out(1.6)'},0).fromTo(ring,{rotateX:-24,rotateZ:-9,rotateY:20},{rotateY:-340,duration:2.3,ease:'power1.inOut'},0).to(n,{v:100,duration:1.7,ease:'power2.inOut',onUpdate(){o.textContent=Math.round(n.v)+'%'}},.1).to(ring,{scale:7,autoAlpha:0,duration:.75,ease:'power3.in'},1.75).to(o,{autoAlpha:0,duration:.3},1.7).add(()=>intro.play(),2.2).to(L,{autoAlpha:0,duration:.35},2.2)}else{done();intro.play()}
-// the collage opens tile by tile
-gsap.from('.tl .pic',{clipPath:'inset(100% 0 0 0)',duration:1.2,stagger:.07,ease:'expo.out',clearProps:'clipPath',scrollTrigger:{trigger:'#work',start:'top 60%'}});gsap.from('.tl .lb',{autoAlpha:0,y:12,duration:.8,stagger:.06,delay:.5,ease:'expo.out',clearProps:'transform',scrollTrigger:{trigger:'#work',start:'top 60%'}});
-// headings rise
-q('.end h2').forEach(h=>{const c=split(h);if(h.classList.contains('fit'))fit();gsap.from(c,{yPercent:125,rotate:(i)=>i%2?14:-14,stagger:.045,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
-// services: the names rise one after the other
-gsap.from('.sv button',{yPercent:70,autoAlpha:0,duration:1.1,stagger:.06,ease:'expo.out',clearProps:'transform,opacity,visibility',scrollTrigger:{trigger:'#do',start:'top 55%'}});gsap.from('.dp',{clipPath:'inset(100% 0 0 0)',duration:1.3,ease:'expo.out',clearProps:'clipPath',scrollTrigger:{trigger:'#do',start:'top 55%'}});
-// the statement rises line by line, the hero comes up behind it
-q('.st1 .fit').forEach((l,i)=>{const c=split(l);gsap.from(c,{yPercent:110,rotate:8,autoAlpha:0,stagger:.022,duration:1.15,delay:i*.12,ease:'expo.out',scrollTrigger:{trigger:'.ab',start:'top 55%'}})});fit();
-gsap.from('.hx',{yPercent:30,ease:'none',scrollTrigger:{trigger:'.ab',start:'top bottom',end:'top top',scrub:.6}});gsap.from('.ab p,.ab .li',{y:36,autoAlpha:0,duration:1,delay:.4,stagger:.12,ease:'expo.out',scrollTrigger:{trigger:'.ab',start:'top 45%'}});
-// jobs
-q('.j').forEach((j,i)=>gsap.from([...j.children],{y:60,autoAlpha:0,stagger:.08,duration:1.1,delay:i*.09,ease:'expo.out',scrollTrigger:{trigger:'#jobs',start:'top 55%'}}));
-gsap.from('.ask,.lk>div',{y:40,autoAlpha:0,stagger:.12,duration:1,ease:'expo.out',scrollTrigger:{trigger:'.lk',start:'top 97%'}});
+// every page: the picture opens, the words follow
+q('.sp').forEach(p=>{const st={trigger:p,start:'top 62%'};gsap.from(p.querySelector('.im'),{clipPath:'inset(100% 0 0 0)',duration:1.3,ease:'expo.out',clearProps:'clipPath',scrollTrigger:st});gsap.fromTo(p.querySelectorAll('.pc'),{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:p,start:'top bottom',end:'top top',scrub:true}});gsap.from(p.querySelectorAll('.tg,h2,.mo'),{y:44,autoAlpha:0,duration:1.1,stagger:.08,delay:.15,ease:'expo.out',clearProps:'transform,opacity,visibility',scrollTrigger:st});gsap.from(p.querySelectorAll('.ls li'),{y:26,autoAlpha:0,duration:.9,stagger:.05,delay:.3,ease:'expo.out',clearProps:'transform,opacity,visibility',scrollTrigger:st})});
 // menu words roll when touched by the mouse
 q('nav div a').forEach(a=>a.addEventListener('mouseenter',()=>gsap.fromTo(a,{letterSpacing:'.16em'},{letterSpacing:'0em',duration:.7,ease:'expo.out'})));
 // every part is one stop: when the wheel rests, glide on to the next one (or back)
