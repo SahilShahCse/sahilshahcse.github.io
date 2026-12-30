@@ -3,7 +3,7 @@
 if(!window.gsap||!window.ScrollTrigger||matchMedia('(prefers-reduced-motion:reduce)').matches){done();return}
 try{gsap.registerPlugin(ScrollTrigger);const q=(s,r=document)=>[...r.querySelectorAll(s)],phone=innerWidth<761;
 // smooth wheel
-const len=new Lenis({lerp:.11});len.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>len.raf(t*1e3));gsap.ticker.lagSmoothing(0);
+const len=window.len=new Lenis({lerp:.11});len.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>len.raf(t*1e3));gsap.ticker.lagSmoothing(0);
 // letters
 const split=el=>{if(!el.getAttribute('aria-label')&&/^H\d$/.test(el.tagName))el.setAttribute('aria-label',el.textContent);const out=[];(function walk(n){[...n.childNodes].forEach(c=>{if(c.nodeType==3){const fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){fr.append(' ');return}const W=document.createElement('span');W.className='w';W.setAttribute('aria-hidden','true');[...w].forEach(ch=>{const s=document.createElement('span');s.className='c';s.textContent=ch;W.append(s);out.push(s)});fr.append(W)});c.replaceWith(fr)}else if(c.nodeType==1&&c.tagName!='IMG'&&c.tagName!='BR')walk(c)})})(el);return out};
 const h1=document.querySelector('.hero h1'),hc=split(h1);fit();
@@ -14,10 +14,8 @@ gsap.to('.me',{yPercent:phone?6:16,ease:'none',scrollTrigger:{trigger:'.hero',st
 // loading ring
 const L=document.getElementById('load');if(L&&!sessionStorage.seen){sessionStorage.seen=1;const ring=L.querySelector('.ring'),t='AI THAT DOES THE REAL WORK \u00b7 ',R=phone?92:128;[...t].forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;s.style.transform=`translate(-50%,-50%) rotateY(${i*360/t.length}deg) translateZ(${R}px)`;ring.append(s)});const n={v:0},o=L.querySelector('b');
 gsap.timeline({onComplete(){done()}}).from(ring,{scale:.2,autoAlpha:0,duration:.7,ease:'back.out(1.6)'},0).fromTo(ring,{rotateX:-24,rotateZ:-9,rotateY:20},{rotateY:-340,duration:2.3,ease:'power1.inOut'},0).to(n,{v:100,duration:1.7,ease:'power2.inOut',onUpdate(){o.textContent=Math.round(n.v)+'%'}},.1).to(ring,{scale:7,autoAlpha:0,duration:.75,ease:'power3.in'},1.75).to(o,{autoAlpha:0,duration:.3},1.7).add(()=>intro.play(),2.2).to(L,{autoAlpha:0,duration:.35},2.2)}else{done();intro.play()}
-// the camera flies into the room while it comes up
-const box=document.querySelector('.box'),U=()=>box.offsetWidth/80,zEnd=phone?33:23;gsap.timeline({scrollTrigger:{trigger:'.room',start:'top 92%',end:'top 3%',scrub:.7,invalidateOnRefresh:true}}).fromTo(box,{rotateX:-36,z:()=>-62*U(),y:()=>9*U()},{rotateX:0,z:()=>zEnd*U(),y:0,ease:'power1.inOut',duration:1},0).fromTo('.scene',{'--lit':.1},{'--lit':1,ease:'power2.in',duration:.7},.3);
-// a new picture wipes in, its name rises
-let first=1;const cur=()=>document.querySelector('#s>.on1');let last=cur(),name=document.getElementById('n').textContent;new MutationObserver(()=>{const c=cur(),nm=document.getElementById('n').textContent;if(c&&c!=last){last=c;gsap.fromTo(c,{clipPath:'inset(0 0 0 100%)',scale:1.12},{clipPath:'inset(0 0 0 0%)',scale:1,duration:.85,ease:'expo.out',clearProps:'clipPath,scale,transform'})}if(nm!=name){name=nm;gsap.fromTo('#n,#d',{yPercent:60,autoAlpha:0},{yPercent:0,autoAlpha:1,duration:.7,stagger:.08,ease:'expo.out'})}}).observe(document.getElementById('s'),{subtree:true,attributes:true,attributeFilter:['class']});
+// the collage opens tile by tile
+gsap.from('.tl .pic',{clipPath:'inset(100% 0 0 0)',duration:1.2,stagger:.07,ease:'expo.out',clearProps:'clipPath',scrollTrigger:{trigger:'#work',start:'top 60%'}});gsap.from('.tl .lb',{autoAlpha:0,y:12,duration:.8,stagger:.06,delay:.5,ease:'expo.out',clearProps:'transform',scrollTrigger:{trigger:'#work',start:'top 60%'}});
 // headings rise
 q('.sec h2,.end h2').forEach(h=>{const c=split(h);if(h.classList.contains('fit'))fit();gsap.from(c,{yPercent:125,rotate:(i)=>i%2?14:-14,stagger:.045,duration:1.2,ease:'expo.out',scrollTrigger:{trigger:h,start:'top 88%'}})});
 // services: lines draw, text follows
